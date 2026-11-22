@@ -34,6 +34,16 @@
         return defaultValue;
     };
 
+    const getIntPref = (prefName, defaultValue) => {
+        const value = Number.parseInt(getPref(prefName, defaultValue), 10);
+        return Number.isFinite(value) && value > 0 ? value : defaultValue;
+    };
+
+    const getNonEmptyStringPref = (prefName, defaultValue) => {
+        const value = getPref(prefName, defaultValue);
+        return typeof value === "string" && value.trim() === "" ? defaultValue : value;
+    };
+
     const setPref = (prefName, value) => {
         try {
             const prefService = Services.prefs;
@@ -50,16 +60,16 @@
     };
 
     // Load configuration
-    const THEME = getPref(QUICK_TABS_THEME_PREF, "dark");
-    const TASKBAR_TRIGGER = getPref(QUICK_TABS_TASKBAR_TRIGGER_PREF, "hover"); // "click" or "hover"
-    const ACCESS_KEY = getPref(QUICK_TABS_ACCESS_KEY_PREF, "T");
-    const MAX_CONTAINERS = getPref(QUICK_TABS_MAX_CONTAINERS_PREF, 5);
-    const DEFAULT_WIDTH = getPref(QUICK_TABS_DEFAULT_WIDTH_PREF, 450);
-    const DEFAULT_HEIGHT = getPref(QUICK_TABS_DEFAULT_HEIGHT_PREF, 500);
-    const TASKBAR_MIN_WIDTH = getPref(QUICK_TABS_TASKBAR_MIN_WIDTH_PREF, 200);
+    const THEME = getNonEmptyStringPref(QUICK_TABS_THEME_PREF, "dark");
+    const TASKBAR_TRIGGER = getNonEmptyStringPref(QUICK_TABS_TASKBAR_TRIGGER_PREF, "hover"); // "click" or "hover"
+    const ACCESS_KEY = getNonEmptyStringPref(QUICK_TABS_ACCESS_KEY_PREF, "T");
+    const MAX_CONTAINERS = getIntPref(QUICK_TABS_MAX_CONTAINERS_PREF, 5);
+    const DEFAULT_WIDTH = getIntPref(QUICK_TABS_DEFAULT_WIDTH_PREF, 450);
+    const DEFAULT_HEIGHT = getIntPref(QUICK_TABS_DEFAULT_HEIGHT_PREF, 500);
+    const TASKBAR_MIN_WIDTH = getIntPref(QUICK_TABS_TASKBAR_MIN_WIDTH_PREF, 200);
     const ANIMATIONS_ENABLED = getPref(QUICK_TABS_ANIMATIONS_ENABLED_PREF, true);
     const CLOSE_SOURCE_TAB = getPref(QUICK_TABS_CLOSE_SOURCE_TAB_PREF, false);
-    const INITIAL_POSITION = getPref(QUICK_TABS_INITIAL_POSITION_PREF, "center"); // e.g., center, top-left, bottom-right
+    const INITIAL_POSITION = getNonEmptyStringPref(QUICK_TABS_INITIAL_POSITION_PREF, "center"); // e.g., center, top-left, bottom-right
     
     // Global state
     let quickTabContainers = new Map(); // id -> container info
